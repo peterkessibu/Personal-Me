@@ -8,7 +8,7 @@ import { navLinks, resumeUrl } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
 
 const resumeClassName =
-  "inline-flex h-11 items-center justify-center rounded-full bg-primary px-4 text-base font-medium text-primary-foreground transition-colors hover:bg-primary-bright";
+  "inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-85";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -35,8 +35,8 @@ export default function Nav() {
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled || open
-          ? "border-border bg-background/80 backdrop-blur-xl"
-          : "border-transparent bg-background/60 backdrop-blur-md"
+          ? "border-border bg-background"
+          : "border-transparent bg-background"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8">
@@ -65,11 +65,11 @@ export default function Nav() {
             rel="noopener noreferrer"
             className={`${resumeClassName} hidden sm:inline-flex`}
           >
-            Resume
+            View resume
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -108,7 +108,7 @@ export default function Nav() {
                 onClick={() => setOpen(false)}
                 className={`${resumeClassName} my-2 sm:hidden`}
               >
-                Resume
+                View resume
               </a>
             </div>
           </motion.nav>

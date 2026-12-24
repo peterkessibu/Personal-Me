@@ -5,38 +5,36 @@
 @property --background {
   syntax: "<color>";
   inherits: true;
-  initial-value: #07060b;
+  initial-value: #1b1122;
 }
 
 @property --foreground {
   syntax: "<color>";
   inherits: true;
-  initial-value: #ffffff;
+  initial-value: #f4eff7;
 }
 
 @property --surface {
   syntax: "<color>";
   inherits: true;
-  initial-value: #12101a;
+  initial-value: #261a30;
 }
 
 @property --muted {
   syntax: "<color>";
   inherits: true;
-  initial-value: #d4d4d8;
+  initial-value: #c3b6cd;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
-  --color-primary-bright: var(--primary-bright);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -44,7 +42,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --color-gcb: var(--gcb);
+  --color-plum: #4f2a61;
+  --color-putty: #ddd9d3;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -53,41 +52,35 @@
 
 :root,
 .dark {
-  --background: #07060b;
-  --foreground: #ffffff;
-  --surface: #12101a;
-  --muted: #d4d4d8;
-  --primary: #7c3aed;
-  --primary-bright: #a78bfa;
-  --primary-foreground: #ffffff;
-  --secondary: #12101a;
-  --secondary-foreground: #ffffff;
+  --background: #1b1122;
+  --foreground: #f4eff7;
+  --surface: #261a30;
+  --muted: #c3b6cd;
+  --primary: #d9b0ec;
+  --primary-foreground: #21142a;
+  --secondary: #261a30;
+  --secondary-foreground: #f4eff7;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --ring: #a78bfa;
-  --glow: rgba(124, 58, 237, 0.22);
-  --gcb: #f59e0b;
-  --radius: 14px;
+  --border: rgba(244, 239, 247, 0.16);
+  --ring: #d9b0ec;
+  --radius: 8px;
   color-scheme: dark;
 }
 
 .light {
-  --background: #f7f6fb;
-  --foreground: #09090b;
+  --background: #efedf0;
+  --foreground: #21142a;
   --surface: #ffffff;
-  --muted: #52525b;
-  --primary: #6d28d9;
-  --primary-bright: #7c3aed;
+  --muted: #5f5168;
+  --primary: #6b3585;
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
-  --secondary-foreground: #09090b;
+  --secondary-foreground: #21142a;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
-  --ring: #6d28d9;
-  --glow: rgba(109, 40, 217, 0.1);
-  --gcb: #b45309;
+  --border: rgba(33, 20, 42, 0.16);
+  --ring: #6b3585;
   color-scheme: light;
 }
 
@@ -119,52 +112,18 @@
     font-family: var(--font-sans);
   }
 
+  .font-display {
+    font-stretch: 118%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--primary) 35%, transparent);
     color: var(--foreground);
-  }
-}
-
-@layer utilities {
-  .hero-grid {
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 50% 35%, black 10%, transparent 70%);
-  }
-
-  .moving-border {
-    background: conic-gradient(
-      from 0deg,
-      transparent 0 72%,
-      var(--primary-bright) 86%,
-      transparent 100%
-    );
-    animation: border-spin 4.5s linear infinite;
-  }
-}
-
-@keyframes border-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@media (max-width: 767px) {
-  .moving-border {
-    display: none;
   }
 }
 

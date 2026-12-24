@@ -1,76 +1,52 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { FaGithub, FaLink } from "react-icons/fa";
-import Reveal from "@/components/Reveal";
-import { projects, type Project } from "@/lib/projects";
+import CrewDiagram from "@/components/CrewDiagram";
+import { earlierProjects, projects, type Project } from "@/lib/projects";
 
-function ProjectCard({ project }: { project: Project }) {
-  const [imgError, setImgError] = useState(false);
-
+function ProjectRow({ project }: { project: Project }) {
   return (
-    <article className="group relative h-full overflow-hidden rounded-[14px] border border-border bg-surface transition duration-300 md:hover:-translate-y-1 md:hover:border-primary/50 md:hover:shadow-[0_24px_50px_-28px_var(--glow)]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-300 md:block md:group-hover:opacity-100"
-      >
-        <div className="moving-border absolute top-1/2 left-1/2 h-[220%] w-[220%]" />
-      </div>
-      <div className="absolute inset-px rounded-[13px] bg-surface" />
-      <div className="relative flex h-full flex-col p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold tracking-tight">
+    <article className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-14">
+      {project.image ? (
+        <div className="relative aspect-video self-start overflow-hidden rounded-lg border border-border bg-surface">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 550px"
+            className="object-cover object-top"
+          />
+        </div>
+      ) : (
+        <CrewDiagram />
+      )}
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h3 className="font-display text-3xl font-bold tracking-tight">
             {project.name}
           </h3>
-          <div className="flex shrink-0">
-            {project.links.demo ? (
+          <p className="text-muted">{project.date}</p>
+        </div>
+        <p className="mt-1 text-lg font-medium text-primary">{project.tagline}</p>
+        <p className="mt-4 leading-relaxed">{project.summary}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-primary">
+          {project.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm font-medium">{project.stack.join(", ")}</p>
+        {project.links.length > 0 ? (
+          <div className="mt-3 flex flex-wrap gap-x-6">
+            {project.links.map((link) => (
               <a
-                href={project.links.demo}
+                key={link.href}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.name} demo`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:text-primary-bright"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-foreground"
               >
-                <FaLink size={16} />
+                {link.label}
               </a>
-            ) : null}
-            {project.links.github ? (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name} GitHub`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:text-primary-bright"
-              >
-                <FaGithub size={16} />
-              </a>
-            ) : null}
+            ))}
           </div>
-        </div>
-        <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-background">
-          {!imgError ? (
-            <Image
-              src={project.imgSrc}
-              alt={project.name}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain p-4"
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
-              <p className="text-base text-muted">
-                Screenshot coming soon — drop it at{" "}
-                <span className="font-mono text-primary-bright">{project.imgSrc}</span>
-              </p>
-            </div>
-          )}
-        </div>
-        {project.description ? (
-          <p className="mt-4 text-base leading-relaxed text-muted">
-            {project.description}
-          </p>
         ) : null}
       </div>
     </article>
@@ -79,23 +55,36 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="scroll-mt-24 py-14 sm:py-20">
+    <section id="work" className="scroll-mt-16 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <p className="font-mono text-sm uppercase tracking-[0.16em] text-primary-bright">
-            Personal
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            Selected work
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+          Work
+        </h2>
+        <div className="mt-10 space-y-16 md:space-y-24">
           {projects.map((project) => (
-            <Reveal key={project.name}>
-              <ProjectCard project={project} />
-            </Reveal>
+            <ProjectRow key={project.name} project={project} />
           ))}
         </div>
+        <h3 className="mt-20 font-display text-2xl font-bold tracking-tight">
+          Earlier projects
+        </h3>
+        <ul className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:gap-x-14">
+          {earlierProjects.map((project) => (
+            <li key={project.name}>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-foreground"
+              >
+                {project.name}
+              </a>
+              {project.description ? (
+                <p className="leading-relaxed text-muted">{project.description}</p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

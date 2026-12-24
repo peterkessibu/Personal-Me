@@ -1,64 +1,87 @@
 export type Project = {
   name: string;
-  description?: string;
-  imgSrc: string;
-  links: {
-    github: string;
-    demo: string;
-    youtube: string;
-  };
+  tagline: string;
+  date: string;
+  summary: string;
+  points: string[];
+  stack: string[];
+  image?: { src: string; alt: string };
+  links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
   {
-    name: "Mockly (V1)",
-    description:
-      "Real-time conversational AI with low-latency streaming for two-way, context-aware dialogue. Next.js and TypeScript.",
-    imgSrc: "/images/Projects/mockly.png",
-    links: {
-      github: "",
-      demo: "https://usemockly.com",
-      youtube: "",
-    },
+    name: "Crew",
+    tagline: "Self-hosted multi-agent AI platform",
+    date: "Dec 2026",
+    summary:
+      "An open-source platform for persistent AI agents that work together. A coordinating agent sorts incoming work and hands tasks to specialists, and every handoff is tracked as its own task and thread.",
+    points: [
+      "Model router across Anthropic, Gemini, OpenRouter and Together AI that picks by role, falls back on errors and tracks cost against daily budgets.",
+      "Python worker pools take runs from a Convex queue with 60-second leases; runs whose worker died are re-queued.",
+      "Connects to any remote MCP server with OAuth. Tools that change things outside the app wait for human approval.",
+      "Vector and keyword retrieval over PDF, Office and image files with page-level citations, plus a four-layer agent memory.",
+      "Bring-your-own-key secrets sealed with AES-256-GCM, workspace isolation and SSRF protection.",
+    ],
+    stack: ["Next.js", "TypeScript", "Convex", "Python", "FastAPI", "Docker"],
+    links: [],
   },
   {
-    name: "Tiny-Notes-AI",
-    description:
-      "Note transformation with Next.js 15, ShadCN, and Gemini 2.0 Flash — 80 users in week one, ~20 DAU in March.",
-    imgSrc: "/images/Projects/tiny-notes.png",
-    links: {
-      github: "https://github.com/peterkessibu/tinynote",
-      demo: "https://tinynote-ai.vercel.app/",
-      youtube: "",
+    name: "Anatomy Lab",
+    tagline: "3D anatomy study bench for medical students",
+    date: "Nov 2026",
+    summary:
+      "Students rotate full-body, limb, heart, skull and brain models in the browser, peel them from skin to bone, and pull the parts apart by mouse, hand gesture or voice.",
+    points: [
+      "Hand-gesture control runs on the device with MediaPipe, so no video leaves the browser.",
+      "Mambo, a voice tutor, moves the model on request: “peel to bone”, “focus the heart”.",
+      "Streamed AI explanations are grounded in a curated catalog of anatomy notes.",
+    ],
+    stack: ["React", "Three.js", "MediaPipe", "Convex", "Deepgram"],
+    image: {
+      src: "/images/Projects/anatomy.png",
+      alt: "Anatomy Lab running in the browser",
     },
+    links: [
+      { label: "Open Anatomy Lab", href: "https://anatomy-tan.vercel.app" },
+      { label: "View code", href: "https://github.com/peterkessibu/Anatomy" },
+    ],
   },
   {
-    name: "MediScript AI",
-    imgSrc: "/images/Projects/mediscript.png",
-    links: {
-      github: "https://github.com/peterkessibu/medscript",
-      demo: "https://medi-script-one.vercel.app/",
-      youtube: "",
+    name: "Mockly",
+    tagline: "AI voice mock-interview platform",
+    date: "Feb 2026",
+    summary:
+      "Practise real-time voice interviews with an AI interviewer across five round types: behavioral, technical, case, HR screen and salary negotiation.",
+    points: [
+      "Questions are written from the user's resume and the job description, then each session is scored on skills specific to that round.",
+      "A progress dashboard tracks readiness, skill trends and streaks, and picks the next session from the weakest skill.",
+      "Pay-as-you-go time credits through Paystack, with server-side payment checks and rate limiting.",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Deepgram", "Gemini", "Groq"],
+    image: {
+      src: "/images/Projects/mockly.png",
+      alt: "Mockly home page",
     },
+    links: [{ label: "Open Mockly", href: "https://usemockly.com" }],
   },
+];
+
+export const earlierProjects = [
   {
-    name: "Cod-Aid",
-    imgSrc: "/images/Projects/cod-aid.png",
-    links: {
-      github: "",
-      demo: "https://cod-aid.vercel.app",
-      youtube: "",
-    },
+    name: "Tiny Notes AI",
+    description: "Note transformation with Next.js and Gemini. 80 users in its first week.",
+    href: "https://tinynote-ai.vercel.app/",
   },
   {
     name: "Brain Tumor Classification",
     description:
-      "Streamlit MRI classifier for glioma, meningioma, pituitary, and no-tumor using Xception transfer learning, a custom CNN, saliency maps, and Gemini 1.5 Flash explanations.",
-    imgSrc: "/images/Projects/brain-tumor.png",
-    links: {
-      github: "https://github.com/peterkessibu/brain-tumor-classification",
-      demo: "https://brain-tumor-classification-nsfgzhpinkmqv8jxsdqbhn.streamlit.app/",
-      youtube: "",
-    },
+      "MRI classifier using Xception transfer learning and a custom CNN, with saliency maps that show what the model saw.",
+    href: "https://github.com/peterkessibu/brain-tumor-classification",
   },
-];
+  {
+    name: "MediScript AI",
+    href: "https://medi-script-one.vercel.app/",
+  },
+  { name: "Cod-Aid", href: "https://cod-aid.vercel.app" },
+] as { name: string; description?: string; href: string }[];

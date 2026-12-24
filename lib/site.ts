@@ -14,5 +14,5 @@ export const socialLinks = [
 export const navLinks = [
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
-  { href: "#stack", label: "Stack" },
+  { href: "#skills", label: "Skills" },
 ] as const;

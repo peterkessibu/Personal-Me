@@ -1,35 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Syne } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const syne = Syne({
+const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
 const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
 
-const themePaint = `html,body{background:#07060b;color:#fff}html.light,html.light body{background:#f7f6fb;color:#09090b}`;
+const themePaint = `html,body{background:#1b1122;color:#f4eff7}html.light,html.light body{background:#efedf0;color:#21142a}`;
 
 export const metadata: Metadata = {
-  title: "Peter Essibu",
+  title: "Peter Essibu, AI Engineer",
   description:
-    "Peter Essibu, AI engineer. Systems, RAG pipelines, and product UI.",
+    "AI engineer in Accra, Ghana, building LLM applications, multi-agent systems and RAG products.",
 };
 
 export default function RootLayout({
@@ -40,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${geist.variable} ${geistMono.variable} dark`}
+      className={`${monaSans.variable} dark`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

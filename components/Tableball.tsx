@@ -5,8 +5,8 @@ import { useMediaQuery } from "@/lib/use-media-query"
 
 const COLOR = "#FFFFFF"
 const HIT_COLOR = "#333333"
-const BACKGROUND_COLOR = "#000000"
-const BALL_COLOR = "#9333ea"
+const BACKGROUND_COLOR = "#1b1122"
+const BALL_COLOR = "#d9b0ec"
 const PADDLE_COLOR = "#FFFFFF"
 const LETTER_SPACING = 1
 const WORD_SPACING = 1.5
@@ -449,12 +449,12 @@ export function TableballSection() {
         <section id="tableball" className="scroll-mt-24 py-14 sm:py-20">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
+                    <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
                         Tableball
                     </h2>
                     <button
                         type="button"
-                        className="inline-flex h-11 items-center rounded-full border border-border bg-surface px-4 text-base md:hidden"
+                        className="inline-flex h-11 items-center rounded-md border border-border bg-surface px-4 text-base md:hidden"
                         aria-expanded={open}
                         onClick={() => setOpen((value) => !value)}
                     >
@@ -462,7 +462,7 @@ export function TableballSection() {
                     </button>
                 </div>
                 <div
-                    className={`mt-6 h-[520px] overflow-hidden rounded-[14px] border border-border bg-black ${
+                    className={`mt-6 h-[520px] overflow-hidden rounded-lg border border-border bg-[#1b1122] ${
                         show ? "block" : "hidden md:block"
                     }`}
                 >
