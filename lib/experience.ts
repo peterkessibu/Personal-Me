@@ -14,7 +14,7 @@ export const roles: Role[] = [
     title: "AI Engineer",
     company: "Mande",
     place: "Accra, Ghana (remote)",
-    dates: "Jan 2025 – Dec 2025, Nov 2026 – Present",
+    dates: "Jan to Dec 2025, then Nov 2026 to present",
     about:
       "An AI career-progression tool: users log daily work, surface performance patterns and get personalised next-step guidance.",
     logo: "/images/Experience/mande.png",
@@ -34,7 +34,7 @@ export const roles: Role[] = [
     title: "Digital Sales Officer",
     company: "GCB Bank PLC",
     place: "Accra, Ghana (National Service)",
-    dates: "Jan 2026 – Nov 2026",
+    dates: "Jan to Nov 2026",
     about:
       "Ghana's largest indigenous bank, serving retail, SME and corporate customers nationwide.",
     logo: "/images/Experience/gcb.png",
@@ -47,7 +47,7 @@ export const roles: Role[] = [
     title: "AI Engineering Intern",
     company: "ShaQ Express",
     place: "Accra, Ghana (on-site)",
-    dates: "Mar 2025 – May 2025",
+    dates: "Mar to May 2025",
     about:
       "Ghana's first super app: e-commerce, virtual healthcare, food delivery and electric-motorcycle logistics.",
     logo: "/images/Experience/shaq.png",
@@ -64,11 +64,11 @@ export const roles: Role[] = [
   {
     title: "Software Engineer Fellow, then Head of Operations (Ghana)",
     company: "Headstarter AI",
-    dates: "Jul 2024 – Dec 2025",
+    dates: "Jul 2024 to Dec 2025",
     logo: "/images/Experience/headstarter.png",
     highlights: [
       "Led operations for Headstarter Ghana: ran weekly sessions at the University of Cape Coast and national Sunday sessions across Ghanaian universities, and mentored members.",
-      "Delivered full-stack and AI/ML sprint projects reviewed by senior engineers as a fellow (Jul – Sep 2024).",
+      "Delivered full-stack and AI/ML sprint projects reviewed by senior engineers as a fellow (July to September 2024).",
     ],
   },
 ];
@@ -76,7 +76,7 @@ export const roles: Role[] = [
 export const education = {
   title: "BSc. Computer Science",
   company: "University of Cape Coast, Ghana",
-  dates: "Jan 2022 – Aug 2025",
+  dates: "Jan 2022 to Aug 2025",
   logo: "/images/Experience/citsa.jpg",
   detail:
     "Second Class Upper Division. Coursework in Algorithms, Data Structures, Artificial Intelligence, Database Design, Software Engineering, Computer Security and HCI.",

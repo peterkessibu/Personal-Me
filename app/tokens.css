@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(97.6% 0.011 88); --color-paper-2: oklch(96.5% 0.02 160); --color-paper-3: oklch(93% 0.036 160);
+  --color-ink: oklch(21% 0.025 170); --color-ink-2: oklch(31% 0.02 170); --color-muted: oklch(49% 0.024 165);
+  --color-rule: oklch(86.5% 0.022 140);
+  --color-accent: oklch(50% 0.13 160); --color-accent-deep: oklch(42% 0.11 162); --color-accent-soft: oklch(88% 0.08 160); --color-accent-ink: oklch(99% 0.006 160);
+  --color-focus: oklch(45% 0.14 160);
+  --p-mon: oklch(85% 0.052 22); --p-tue: oklch(87.5% 0.058 64); --p-wed: oklch(91.5% 0.064 98); --p-thu: oklch(86.5% 0.075 160);
+  --p-fri: oklch(87% 0.048 210); --p-sat: oklch(84% 0.045 270); --p-sun: oklch(84% 0.048 322);
+  --light: oklch(99.4% 0.016 84); --glint: oklch(100% 0 0);
+  --font-display: var(--font-schibsted), "Schibsted Grotesk", ui-sans-serif, sans-serif; --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  --radius-card: 14px; --radius-input: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 24px 48px -24px oklch(40% 0.08 165 / 0.35);
+  --shadow-lift: 0 1px 1px oklch(30% 0.03 165 / 0.10), 8px 18px 28px -14px oklch(36% 0.06 165 / 0.32), 18px 40px 60px -30px oklch(40% 0.08 165 / 0.30);
+  --tracking-display: -0.03em; --display-weight: 700;
+}
+:root {
+  --color-slip: oklch(99% 0.006 100); --color-band: var(--color-ink); --color-band-ink: var(--color-paper); --color-band-mint: oklch(88% 0.1 160);
+  --shade: oklch(30% 0.04 165 / 0.42); --shade-soft: oklch(32% 0.05 160 / 0.2); --shine: oklch(100% 0 0 / 0.7); --shine-soft: oklch(100% 0 0 / 0.34); --color-logo-ground: oklch(100% 0 0);
+  --plastic-alpha: 62%; --btn-top: var(--glint); --window: 0.9; --ball-board: oklch(21% 0.025 170);
+}
+/* night: the same plastic after dark */
+.dark {
+  color-scheme: dark;
+  --color-paper: oklch(15% 0.014 170); --color-paper-2: oklch(19% 0.018 168); --color-paper-3: oklch(24% 0.024 165);
+  --color-ink: oklch(95% 0.012 160); --color-ink-2: oklch(86% 0.014 165); --color-muted: oklch(73% 0.02 165);
+  --color-rule: oklch(34% 0.02 165);
+  --color-accent: oklch(80% 0.12 160); --color-accent-deep: oklch(66% 0.12 160); --color-accent-soft: oklch(38% 0.07 160); --color-accent-ink: oklch(17% 0.03 165);
+  --color-focus: oklch(84% 0.12 160);
+  --color-slip: oklch(25% 0.018 168); --color-band: oklch(88% 0.08 160); --color-band-ink: oklch(19% 0.03 168); --color-band-mint: oklch(40% 0.1 162);
+  --plastic-alpha: 34%; --btn-top: oklch(100% 0 0 / 0.18); --glint: oklch(100% 0 0 / 0.5); --window: 0.05;
+}
+/* labels stay paper after dark */
+.dark .slip, .dark .band__stamp, .dark .capsule {
+  --color-slip: oklch(95% 0.012 100); --color-paper-2: oklch(92% 0.02 160); --color-ink: oklch(21% 0.025 170); --color-muted: oklch(45% 0.024 165);
+  --color-rule: oklch(80% 0.022 140); --color-accent: oklch(45% 0.12 160); --color-focus: oklch(45% 0.14 160); --plastic-alpha: 75%;
+  color: var(--color-ink);
+}

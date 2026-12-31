@@ -1,4 +1,5 @@
 export type Project = {
+  id: string;
   name: string;
   tagline: string;
   date: string;
@@ -11,6 +12,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "crew",
     name: "Crew",
     tagline: "Self-hosted multi-agent AI platform",
     date: "Dec 2026",
@@ -27,6 +29,7 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    id: "anatomy-lab",
     name: "Anatomy Lab",
     tagline: "3D anatomy study bench for medical students",
     date: "Nov 2026",
@@ -48,6 +51,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "mockly",
     name: "Mockly",
     tagline: "AI voice mock-interview platform",
     date: "Feb 2026",
@@ -70,11 +74,13 @@ export const projects: Project[] = [
 export const earlierProjects = [
   {
     name: "Tiny Notes AI",
+    short: "Note transformation with Gemini",
     description: "Note transformation with Next.js and Gemini. 80 users in its first week.",
     href: "https://tinynote-ai.vercel.app/",
   },
   {
     name: "Brain Tumor Classification",
+    short: "MRI classifier with saliency maps",
     description:
       "MRI classifier using Xception transfer learning and a custom CNN, with saliency maps that show what the model saw.",
     href: "https://github.com/peterkessibu/brain-tumor-classification",
@@ -84,4 +90,4 @@ export const earlierProjects = [
     href: "https://medi-script-one.vercel.app/",
   },
   { name: "Cod-Aid", href: "https://cod-aid.vercel.app" },
-] as { name: string; description?: string; href: string }[];
+] as { name: string; short?: string; description?: string; href: string }[];

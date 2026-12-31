@@ -1,60 +1,40 @@
 import Image from "next/image";
 import { education, roles } from "@/lib/experience";
 
-function Logo({ src }: { src: string }) {
+function Employer({ logo, name, dates, place }: { logo: string; name: string; dates: string; place?: string }) {
   return (
-    <Image
-      src={src}
-      alt=""
-      width={56}
-      height={56}
-      className="h-14 w-14 shrink-0 rounded-md bg-white object-contain p-1"
-    />
+    <div className="role__who">
+      <Image src={logo} alt="" width={56} height={56} />
+      <div>
+        <p className="role__company">{name}</p>
+        <p className="role__dates">{dates}</p>
+        {place ? <p className="role__place">{place}</p> : null}
+      </div>
+    </div>
   );
 }
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-16 bg-surface py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-          Experience
-        </h2>
-        <ol className="mt-10 space-y-14">
+    <section id="experience" className="section">
+      <div className="container">
+        <h2>Where I’ve worked</h2>
+        <ol className="roles">
           {roles.map((role) => (
-            <li
-              key={role.company}
-              className="grid gap-5 md:grid-cols-[18rem_1fr] md:gap-10 lg:gap-14"
-            >
-              <div className="flex gap-4">
-                <Logo src={role.logo} />
-                <div>
-                  <p className="text-lg font-semibold">{role.company}</p>
-                  <p className="text-sm leading-relaxed text-muted">{role.dates}</p>
-                  {role.place ? (
-                    <p className="text-sm leading-relaxed text-muted">{role.place}</p>
-                  ) : null}
-                </div>
-              </div>
-              <div className="max-w-[72ch]">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-balance">
-                  {role.title}
-                </h3>
-                {role.about ? <p className="mt-2 text-muted">{role.about}</p> : null}
-                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
+            <li key={role.company} className="role">
+              <Employer logo={role.logo} name={role.company} dates={role.dates} place={role.place} />
+              <div className="role__what">
+                <h3>{role.title}</h3>
+                {role.about ? <p className="role__about">{role.about}</p> : null}
+                <ul>
                   {role.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
                 {role.more ? (
-                  <details className="group mt-2">
-                    <summary className="inline-flex min-h-11 cursor-pointer list-none items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-foreground [&::-webkit-details-marker]:hidden">
-                      <span className="group-open:hidden">
-                        More about {role.company}
-                      </span>
-                      <span className="hidden group-open:inline">Show less</span>
-                    </summary>
-                    <ul className="mt-1 list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
+                  <details className="more">
+                    <summary>More from {role.company}</summary>
+                    <ul>
                       {role.more.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -64,25 +44,14 @@ export default function Experience() {
               </div>
             </li>
           ))}
-        </ol>
-        <h2 className="mt-20 font-display text-4xl font-bold tracking-tight md:text-5xl">
-          Education
-        </h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-[18rem_1fr] md:gap-10 lg:gap-14">
-          <div className="flex gap-4">
-            <Logo src={education.logo} />
-            <div>
-              <p className="text-lg leading-snug font-semibold">{education.company}</p>
-              <p className="text-sm leading-relaxed text-muted">{education.dates}</p>
+          <li className="role">
+            <Employer logo={education.logo} name={education.company} dates={education.dates} />
+            <div className="role__what">
+              <h3>{education.title}</h3>
+              <p className="role__about">{education.detail}</p>
             </div>
-          </div>
-          <div className="max-w-[72ch]">
-            <h3 className="font-display text-2xl font-bold tracking-tight">
-              {education.title}
-            </h3>
-            <p className="mt-2 leading-relaxed">{education.detail}</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
   );

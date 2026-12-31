@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { useMediaQuery } from "@/lib/use-media-query"
 
 const COLOR = "#FFFFFF"
-const HIT_COLOR = "#333333"
-const BACKGROUND_COLOR = "#1b1122"
-const BALL_COLOR = "#d9b0ec"
+const HIT_COLOR = "#1d3a30"
+const BACKGROUND_COLOR = "#071a14"
+const BALL_COLOR = "#8fe3b8"
 const PADDLE_COLOR = "#FFFFFF"
 const LETTER_SPACING = 1
 const WORD_SPACING = 1.5
@@ -446,15 +446,15 @@ export function TableballSection() {
     const show = desktop || open
 
     return (
-        <section id="tableball" className="scroll-mt-24 py-14 sm:py-20">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+        <section id="tableball" className="section section--tight">
+            <div className="container">
+                <div className="game__head">
+                    <h2>
                         Tableball
                     </h2>
                     <button
                         type="button"
-                        className="inline-flex h-11 items-center rounded-md border border-border bg-surface px-4 text-base md:hidden"
+                        className="btn btn--small game__toggle"
                         aria-expanded={open}
                         onClick={() => setOpen((value) => !value)}
                     >
@@ -462,9 +462,8 @@ export function TableballSection() {
                     </button>
                 </div>
                 <div
-                    className={`mt-6 h-[520px] overflow-hidden rounded-lg border border-border bg-[#1b1122] ${
-                        show ? "block" : "hidden md:block"
-                    }`}
+                    className="game__board"
+                    hidden={!show}
                 >
                     {show ? <TableBallGame /> : null}
                 </div>
