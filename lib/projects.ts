@@ -83,8 +83,9 @@ export type EarlierProject = {
 export const earlierProjects: EarlierProject[] = [
   {
     name: "Tiny Notes AI",
-    short: "Note transformation with Gemini",
-    description: "Note transformation with Next.js and Gemini. 80 users in its first week.",
+    short: "Speech to text notes with Google Calendar",
+    description:
+      "Turns speech into text notes, tidies them up with Gemini, and adds reminders to Google Calendar. 80 users in its first week.",
     image: { src: "/images/Projects/tiny-notes-home.png", alt: "Tiny Notes home page" },
     demo: "https://tinynote-ai.vercel.app/",
     code: "https://github.com/peterkessibu/tinynote",
