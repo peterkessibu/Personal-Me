@@ -30,6 +30,8 @@ const groups = [
       "Convex",
       "Supabase",
       "PostgreSQL",
+      "MongoDB",
+      "Google Cloud",
       "Three.js",
       "Docker",
       "Vercel",

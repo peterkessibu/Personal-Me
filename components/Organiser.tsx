@@ -5,7 +5,7 @@ import { compartments } from "@/lib/organiser";
 
 const tints = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
-/** A pill organiser holding seven projects. Lifting a lid raises that project's label. */
+/** A pill organiser holding one project per compartment. Lifting a lid raises that project's label. */
 export default function Organiser() {
   const [open, setOpen] = useState(0);
   const item = compartments[open];
@@ -13,7 +13,7 @@ export default function Organiser() {
 
   return (
     <div className="stage" style={{ "--at": open } as CSSProperties}>
-      <div className="org" role="group" aria-label="Seven projects, one per compartment">
+      <div className="org" role="group" aria-label="Projects, one per compartment">
         <span className="org__shade" aria-hidden />
         {compartments.map((project, index) => (
           <div
@@ -46,7 +46,7 @@ export default function Organiser() {
       <div className="rise" aria-live="polite">
         <div className="slip" key={item.name}>
           <p className="slip__name">{item.name}</p>
-          {item.line ? <p className="slip__line">{item.line}</p> : null}
+          <p className="slip__line">{item.line}</p>
           {item.stamp ? <p className="stamp">Built {item.stamp}</p> : null}
           <a
             className="slip__link"

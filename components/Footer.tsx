@@ -1,19 +1,20 @@
-import SocialLinks from "@/components/SocialLinks";
+import SocialLinks from "@/components/SocialLinks"
 import { email } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p className="footer__name">Peter Essibu</p>
         <div className="footer__row">
-          <a className="footer__mail" href={`mailto:${email}`}>
-            {email}
-          </a>
           <SocialLinks />
           <p>© {new Date().getFullYear()}</p>
         </div>
       </div>
+      <svg className="footer__name" viewBox="0 0 1000 178" role="img" aria-label="Peter Essibu">
+        <text x="12" y="150" textLength="976" lengthAdjust="spacingAndGlyphs">
+          Peter Essibu
+        </text>
+      </svg>
     </footer>
   );
 }

@@ -26,6 +26,7 @@ export default function Experience() {
               <div className="role__what">
                 <h3>{role.title}</h3>
                 {role.about ? <p className="role__about">{role.about}</p> : null}
+                {role.summary ? <p className="role__summary">{role.summary}</p> : null}
                 <ul>
                   {role.highlights.map((item) => (
                     <li key={item}>{item}</li>

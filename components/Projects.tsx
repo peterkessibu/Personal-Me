@@ -75,10 +75,34 @@ export default function Projects() {
           <ul className="earlier__list">
             {earlierProjects.map((project) => (
               <li key={project.name}>
-                <a href={project.href} target="_blank" rel="noopener noreferrer">
-                  {project.name}
-                </a>
-                {project.description ? <p>{project.description}</p> : null}
+                <Image
+                  className="shot earlier__shot"
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={960}
+                  height={480}
+                  sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 420px"
+                />
+                <h4 className="earlier__name">{project.name}</h4>
+                <p>{project.description}</p>
+                <div className="earlier__links">
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.name}`}
+                  >
+                    Open project
+                  </a>
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View code for ${project.name}`}
+                  >
+                    View code
+                  </a>
+                </div>
               </li>
             ))}
           </ul>

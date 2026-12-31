@@ -4,6 +4,7 @@ export type Role = {
   place?: string;
   dates: string;
   about?: string;
+  summary?: string;
   logo: string;
   highlights: string[];
   more?: string[];
@@ -37,10 +38,15 @@ export const roles: Role[] = [
     dates: "Jan to Nov 2026",
     about:
       "Ghana's largest indigenous bank, serving retail, SME and corporate customers nationwide.",
+    summary:
+      "At GCB Bank, I drive customer growth and lending. I onboard customers onto the mobile app and USSD, open accounts and bring in deposits, follow up on drop-offs in the COS onboarding system, and help customers from the police, teaching, nursing, and public works secure loans. That work helped the branch rank among the top performers in June.",
     logo: "/images/Experience/gcb.png",
     highlights: [
-      "Helped disburse GHS 6M+ in loans and onboarded 2,000+ customers onto mobile and USSD banking. The branch finished 2nd nationally in June 2026.",
-      "Recommended product features to the bank's tech team, including Ghana Card verification at customer onboarding, which the bank built.",
+      "Onboarded 2,000+ customers onto the mobile app and USSD through customer outreach, branch referrals, and follow-up calls.",
+      "Brought in over GHS 300,000 in deposits through account opening, using marketing calls and walk-in conversions.",
+      "Reduced customer drop-off on the new COS onboarding system through follow-up and recovery calls, with a success rate above 40%.",
+      "Helped disburse GHS 6M+ in loans.",
+      "Contributed to the branch being ranked 2nd best-performing branch in June 2026.",
     ],
   },
   {
