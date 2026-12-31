@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
-import { Mona_Sans } from "next/font/google";
+import { DM_Mono, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const monaSans = Mona_Sans({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-mona",
+  weight: "700",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
-const themePaint = `html,body{background:#1b1122;color:#f4eff7}html.light,html.light body{background:#efedf0;color:#21142a}`;
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="dark"?"dark":"light";var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: "Peter Essibu, AI Engineer",
@@ -29,15 +41,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${monaSans.variable} dark`}
+      className={`${schibsted.variable} ${instrument.variable} ${dmMono.variable} light`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <style dangerouslySetInnerHTML={{ __html: themePaint }} />
       </head>
-      <body className="bg-background text-foreground antialiased">
+      <body>
         <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
       </body>

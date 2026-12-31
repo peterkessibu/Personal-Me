@@ -1,3 +1,7 @@
+import type { CSSProperties } from "react";
+
+const tints = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
 const groups = [
   {
     title: "LLM and AI",
@@ -26,6 +30,8 @@ const groups = [
       "Convex",
       "Supabase",
       "PostgreSQL",
+      "MongoDB",
+      "Google Cloud",
       "Three.js",
       "Docker",
       "Vercel",
@@ -35,20 +41,20 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-16 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-          Skills
-        </h2>
-        <div className="mt-10 grid gap-12 md:grid-cols-2 lg:gap-14">
+    <section id="skills" className="section section--tight">
+      <div className="container">
+        <h2>What I build with</h2>
+        <div className="trays">
           {groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-primary">
-                {group.title}
-              </h3>
-              <ul className="mt-4 gap-x-8 text-lg leading-snug sm:columns-2">
-                {group.skills.map((skill) => (
-                  <li key={skill} className="break-inside-avoid py-1.5">
+            <div key={group.title} className="tray">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.skills.map((skill, index) => (
+                  <li
+                    key={skill}
+                    className="capsule"
+                    style={{ "--t": `var(--p-${tints[index % 7]})` } as CSSProperties}
+                  >
                     {skill}
                   </li>
                 ))}

@@ -1,47 +1,33 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import CrewDiagram from "@/components/CrewDiagram";
+import Disclosure from "@/components/Disclosure";
 import { earlierProjects, projects, type Project } from "@/lib/projects";
 
-function ProjectRow({ project }: { project: Project }) {
+const tints = ["mon", "wed", "sat"];
+const earlierTints = ["sun", "fri", "thu"];
+
+function ProjectBand({ project, tint }: { project: Project; tint: string }) {
   return (
-    <article className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-14">
-      {project.image ? (
-        <div className="relative aspect-video self-start overflow-hidden rounded-lg border border-border bg-surface">
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, 550px"
-            className="object-cover object-top"
-          />
-        </div>
-      ) : (
-        <CrewDiagram />
-      )}
-      <div>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3 className="font-display text-3xl font-bold tracking-tight">
-            {project.name}
-          </h3>
-          <p className="text-muted">{project.date}</p>
-        </div>
-        <p className="mt-1 text-lg font-medium text-primary">{project.tagline}</p>
-        <p className="mt-4 leading-relaxed">{project.summary}</p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-primary">
-          {project.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm font-medium">{project.stack.join(", ")}</p>
+    <article
+      id={project.id}
+      className="band plastic"
+      style={{ "--t": `var(--p-${tint})` } as CSSProperties}
+    >
+      <div className="band__text">
+        <h3 className="band__name">{project.name}</h3>
+        <p className="band__tagline">{project.tagline}</p>
+        <p>{project.summary}</p>
+        <Disclosure label="How it works" items={project.points} />
+        <p className="band__stack">{project.stack.join(", ")}</p>
         {project.links.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-x-6">
+          <div className="actions">
             {project.links.map((link) => (
               <a
                 key={link.href}
+                className="btn"
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -49,42 +35,78 @@ function ProjectRow({ project }: { project: Project }) {
           </div>
         ) : null}
       </div>
+      <div className="band__visual">
+        <Image
+          className="shot"
+          src={project.image.src}
+          alt={project.image.alt}
+          width={1280}
+          height={720}
+          sizes="(max-width: 60rem) 100vw, 720px"
+        />
+        <p className={`stamp band__stamp${project.status ? " band__stamp--soon" : ""}`}>
+          {project.status ?? `Built ${project.date}`}
+        </p>
+      </div>
     </article>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="work" className="scroll-mt-16 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-          Work
-        </h2>
-        <div className="mt-10 space-y-16 md:space-y-24">
-          {projects.map((project) => (
-            <ProjectRow key={project.name} project={project} />
+    <section id="work" className="section">
+      <div className="container">
+        <h2>Three builds, opened up</h2>
+        <div className="bands">
+          {projects.map((project, index) => (
+            <ProjectBand key={project.name} project={project} tint={tints[index]} />
           ))}
         </div>
-        <h3 className="mt-20 font-display text-2xl font-bold tracking-tight">
-          Earlier projects
-        </h3>
-        <ul className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:gap-x-14">
-          {earlierProjects.map((project) => (
-            <li key={project.name}>
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-4 hover:text-foreground"
+        <div className="earlier">
+          <h3 className="earlier__head">Earlier projects</h3>
+          <ul className="earlier__list">
+            {earlierProjects.map((project, index) => (
+              <li
+                key={project.name}
+                className="mini plastic"
+                style={{ "--t": `var(--p-${earlierTints[index]})` } as CSSProperties}
               >
-                {project.name}
-              </a>
-              {project.description ? (
-                <p className="leading-relaxed text-muted">{project.description}</p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+                <Image
+                  className="shot mini__shot"
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={960}
+                  height={540}
+                  sizes="(max-width: 40rem) 100vw, 480px"
+                />
+                <div className="mini__text">
+                  <h4>{project.name}</h4>
+                  <p>{project.description}</p>
+                  <div className="mini__actions">
+                    <a
+                      className="btn btn--small"
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.name}`}
+                    >
+                      Open project
+                    </a>
+                    <a
+                      className="btn btn--small"
+                      href={project.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View code for ${project.name}`}
+                    >
+                      View code
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

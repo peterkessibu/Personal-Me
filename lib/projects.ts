@@ -1,16 +1,20 @@
 export type Project = {
+  id: string;
   name: string;
   tagline: string;
   date: string;
   summary: string;
   points: string[];
   stack: string[];
-  image?: { src: string; alt: string };
+  /** Replaces the build date on the stamp, for work that isn't public yet. */
+  status?: string;
+  image: { src: string; alt: string };
   links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
   {
+    id: "crew",
     name: "Crew",
     tagline: "Self-hosted multi-agent AI platform",
     date: "Dec 2026",
@@ -24,9 +28,15 @@ export const projects: Project[] = [
       "Bring-your-own-key secrets sealed with AES-256-GCM, workspace isolation and SSRF protection.",
     ],
     stack: ["Next.js", "TypeScript", "Convex", "Python", "FastAPI", "Docker"],
+    status: "Coming soon",
+    image: {
+      src: "",
+      alt: "Crew: a chief agent routing work to specialist agents, beside a run waiting for approval",
+    },
     links: [],
   },
   {
+    id: "anatomy-lab",
     name: "Anatomy Lab",
     tagline: "3D anatomy study bench for medical students",
     date: "Nov 2026",
@@ -48,6 +58,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "mockly",
     name: "Mockly",
     tagline: "AI voice mock-interview platform",
     date: "Feb 2026",
@@ -60,28 +71,51 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "Deepgram", "Gemini", "Groq"],
     image: {
-      src: "/images/Projects/mockly.png",
+      src: "/images/Projects/mockly-home.png",
       alt: "Mockly home page",
     },
     links: [{ label: "Open Mockly", href: "https://usemockly.com" }],
   },
 ];
 
-export const earlierProjects = [
+export type EarlierProject = {
+  name: string;
+  short: string;
+  description: string;
+  image: { src: string; alt: string };
+  demo: string;
+  code: string;
+};
+
+export const earlierProjects: EarlierProject[] = [
   {
     name: "Tiny Notes AI",
-    description: "Note transformation with Next.js and Gemini. 80 users in its first week.",
-    href: "https://tinynote-ai.vercel.app/",
+    short: "Speech to text notes with Google Calendar",
+    description:
+      "Turns speech into text notes, tidies them up with Gemini, and adds reminders to Google Calendar.",
+    image: { src: "/images/Projects/tiny-notes-home.png", alt: "Tiny Notes home page" },
+    demo: "https://tinynote-ai.vercel.app/",
+    code: "https://github.com/peterkessibu/tinynote",
   },
   {
     name: "Brain Tumor Classification",
+    short: "MRI classifier with saliency maps",
     description:
       "MRI classifier using Xception transfer learning and a custom CNN, with saliency maps that show what the model saw.",
-    href: "https://github.com/peterkessibu/brain-tumor-classification",
+    image: {
+      src: "/images/Projects/brain-tumor.png",
+      alt: "Brain Tumor Classification app with sample MRI scans",
+    },
+    demo: "https://brain-tumor-classification-nsfgzhpinkmqv8jxsdqbhn.streamlit.app/",
+    code: "https://github.com/peterkessibu/brain-tumor-classification",
   },
   {
     name: "MediScript AI",
-    href: "https://medi-script-one.vercel.app/",
+    short: "Clinical notes and summaries with Gemini",
+    description:
+      "Turns patient conversations into SOAP notes and summaries with Gemini, with translation and read-aloud.",
+    image: { src: "/images/Projects/mediscript-home.png", alt: "MediScript home page" },
+    demo: "https://medi-script-one.vercel.app/",
+    code: "https://github.com/peterkessibu/medscript",
   },
-  { name: "Cod-Aid", href: "https://cod-aid.vercel.app" },
-] as { name: string; description?: string; href: string }[];
+];
