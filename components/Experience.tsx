@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Disclosure from "@/components/Disclosure";
 import { education, roles } from "@/lib/experience";
 
 function Employer({ logo, name, dates, place }: { logo: string; name: string; dates: string; place?: string }) {
@@ -33,14 +34,7 @@ export default function Experience() {
                   ))}
                 </ul>
                 {role.more ? (
-                  <details className="more">
-                    <summary>More from {role.company}</summary>
-                    <ul>
-                      {role.more.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </details>
+                  <Disclosure label={`More from ${role.company}`} items={role.more} />
                 ) : null}
               </div>
             </li>

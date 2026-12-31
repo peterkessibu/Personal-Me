@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import CrewDiagram from "@/components/CrewDiagram";
+import Disclosure from "@/components/Disclosure";
 import { earlierProjects, projects, type Project } from "@/lib/projects";
 
 const tints = ["mon", "wed", "sat"];
+const earlierTints = ["sun", "fri", "thu"];
 
 function ProjectBand({ project, tint }: { project: Project; tint: string }) {
   return (
@@ -16,14 +18,7 @@ function ProjectBand({ project, tint }: { project: Project; tint: string }) {
         <h3 className="band__name">{project.name}</h3>
         <p className="band__tagline">{project.tagline}</p>
         <p>{project.summary}</p>
-        <details className="more">
-          <summary>How it works</summary>
-          <ul>
-            {project.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </details>
+        <Disclosure label="How it works" items={project.points} />
         <p className="band__stack">{project.stack.join(", ")}</p>
         {project.links.length > 0 ? (
           <div className="actions">
@@ -73,35 +68,43 @@ export default function Projects() {
         <div className="earlier">
           <h3 className="earlier__head">Earlier projects</h3>
           <ul className="earlier__list">
-            {earlierProjects.map((project) => (
-              <li key={project.name}>
+            {earlierProjects.map((project, index) => (
+              <li
+                key={project.name}
+                className="mini plastic"
+                style={{ "--t": `var(--p-${earlierTints[index]})` } as CSSProperties}
+              >
                 <Image
-                  className="shot earlier__shot"
+                  className="shot mini__shot"
                   src={project.image.src}
                   alt={project.image.alt}
                   width={960}
-                  height={480}
-                  sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 420px"
+                  height={540}
+                  sizes="(max-width: 40rem) 100vw, 480px"
                 />
-                <h4 className="earlier__name">{project.name}</h4>
-                <p>{project.description}</p>
-                <div className="earlier__links">
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.name}`}
-                  >
-                    Open project
-                  </a>
-                  <a
-                    href={project.code}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View code for ${project.name}`}
-                  >
-                    View code
-                  </a>
+                <div className="mini__text">
+                  <h4>{project.name}</h4>
+                  <p>{project.description}</p>
+                  <div className="mini__actions">
+                    <a
+                      className="btn btn--small"
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.name}`}
+                    >
+                      Open project
+                    </a>
+                    <a
+                      className="btn btn--small"
+                      href={project.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View code for ${project.name}`}
+                    >
+                      View code
+                    </a>
+                  </div>
                 </div>
               </li>
             ))}
