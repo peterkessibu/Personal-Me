@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import CrewDiagram from "@/components/CrewDiagram";
 import Disclosure from "@/components/Disclosure";
 import { earlierProjects, projects, type Project } from "@/lib/projects";
 
@@ -37,19 +36,17 @@ function ProjectBand({ project, tint }: { project: Project; tint: string }) {
         ) : null}
       </div>
       <div className="band__visual">
-        {project.image ? (
-          <Image
-            className="shot"
-            src={project.image.src}
-            alt={project.image.alt}
-            width={1280}
-            height={720}
-            sizes="(max-width: 60rem) 100vw, 720px"
-          />
-        ) : (
-          <CrewDiagram />
-        )}
-        <p className="stamp band__stamp">Built {project.date}</p>
+        <Image
+          className="shot"
+          src={project.image.src}
+          alt={project.image.alt}
+          width={1280}
+          height={720}
+          sizes="(max-width: 60rem) 100vw, 720px"
+        />
+        <p className={`stamp band__stamp${project.status ? " band__stamp--soon" : ""}`}>
+          {project.status ?? `Built ${project.date}`}
+        </p>
       </div>
     </article>
   );

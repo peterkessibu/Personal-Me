@@ -12,7 +12,7 @@ export const compartments: Compartment[] = [
   ...projects.map((project) => ({
     name: project.name,
     line: project.tagline,
-    stamp: project.date,
+    stamp: project.status ?? `Built ${project.date}`,
     link: { label: `Look inside ${project.name}`, href: `#${project.id}` },
   })),
   ...earlierProjects.map((project) => ({

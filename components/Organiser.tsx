@@ -47,7 +47,7 @@ export default function Organiser() {
         <div className="slip" key={item.name}>
           <p className="slip__name">{item.name}</p>
           <p className="slip__line">{item.line}</p>
-          {item.stamp ? <p className="stamp">Built {item.stamp}</p> : null}
+          {item.stamp ? <p className="stamp">{item.stamp}</p> : null}
           <a
             className="slip__link"
             href={item.link.href}

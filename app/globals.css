@@ -113,7 +113,6 @@ body {
 .rise .slip { animation: rise 700ms var(--ease-out) backwards; }
 .slip__stub { position: absolute; top: 100%; left: calc(var(--cx) - var(--lx) - 4cqw); width: 8cqw; height: calc(14cqw + var(--at) * 0.2cqw); border-top: 2px dashed var(--color-rule); background: linear-gradient(var(--color-slip) 70%, transparent); }
 .stamp { width: fit-content; margin-top: var(--space-md); padding: var(--space-xs) var(--space-sm); border: 1.5px solid; border-radius: 6px; outline: 1px solid; outline-offset: -5px; font: 500 var(--text-sm)/1.4 var(--font-outlier); color: var(--color-accent); transform: rotate(-2deg); animation: land 380ms var(--ease-out) 260ms backwards; }
-.stamp--wait { color: var(--color-muted); }
 .stage__hint { position: absolute; bottom: 0; left: 5cqw; font-size: var(--text-sm); color: var(--color-muted); }
 @keyframes rise { from { transform: translateY(45%); opacity: 0; } }
 @keyframes land { from { transform: rotate(4deg) scale(1.5); opacity: 0; } }
@@ -137,6 +136,7 @@ body {
 .band__visual { position: relative; }
 .shot { width: 100%; border-radius: var(--radius-card); box-shadow: var(--shadow-lift); }
 .band__stamp { position: absolute; right: -14px; bottom: -22px; margin: 0; padding: var(--space-sm) var(--space-md); background: var(--color-slip); animation: none; }
+.band__stamp--soon { padding: var(--space-md) var(--space-lg); border-width: 2px; font-size: var(--text-xl); transform: rotate(-4deg); }
 .fold { width: 100%; }
 .fold__button { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; cursor: pointer; }
 .fold__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-input); background: linear-gradient(var(--color-slip), var(--color-paper-2)); box-shadow: inset 0 1px 0 var(--btn-top), 0 0 0 1px var(--color-rule), 0 3px 0 var(--color-rule); transition: transform var(--dur-micro) var(--ease-out); }
@@ -151,12 +151,6 @@ body {
 .fold.is-open li { opacity: 1; transform: none; transition-duration: var(--dur-long); transition-delay: calc(120ms + var(--i) * 60ms); }
 .fold ul, .role__what > ul { display: grid; gap: var(--space-xs); margin: 0; padding: var(--space-sm) 0 var(--space-2xs) 1.2em; list-style: disc; max-width: 68ch; }
 .fold li::marker, .role__what li::marker { color: var(--color-accent); }
-.crew { display: grid; gap: var(--space-xl); padding-bottom: var(--space-xl); }
-.crew__lead { max-width: 340px; margin-inline: auto; }
-.crew__pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-md); }
-.crew__lead::after { content: ""; position: absolute; left: 50%; top: 100%; height: 20px; border-inline-start: 2px dashed var(--color-muted); }
-.crew__pair::before { content: ""; position: absolute; left: 25%; right: 25%; top: -20px; height: 20px; border: 2px dashed var(--color-muted); border-bottom: 0; border-radius: 10px 10px 0 0; }
-.crew__gate { margin-bottom: var(--space-md); }
 .earlier { margin-top: var(--section-gap-s); }
 .earlier__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .mini { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-lg); }
@@ -243,10 +237,7 @@ body {
   .bands { gap: var(--space-xl); margin-top: var(--space-xl); }
   .band { padding: var(--space-lg) var(--space-md) var(--space-xl); border-radius: 20px; gap: var(--space-xl); }
   .band__stamp { right: 0; }
-  .crew__pair { gap: var(--space-xs); }
-  .crew__pair .slip { padding: var(--space-md) var(--space-sm); }
-  .crew .slip__name { font-size: var(--text-md); }
-  .crew .stamp { padding: var(--space-xs); font-size: var(--text-xs); }
+  .band__stamp--soon { padding: var(--space-sm) var(--space-md); font-size: var(--text-lg); }
   .mini { grid-template-columns: minmax(0, 1fr); padding: var(--space-md) var(--space-md) var(--space-lg); border-radius: 20px; }
   .tray { padding: var(--space-lg) var(--space-md); border-radius: 20px; }
   .game__board { height: 420px; border-radius: 20px; }

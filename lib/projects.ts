@@ -6,7 +6,9 @@ export type Project = {
   summary: string;
   points: string[];
   stack: string[];
-  image?: { src: string; alt: string };
+  /** Replaces the build date on the stamp, for work that isn't public yet. */
+  status?: string;
+  image: { src: string; alt: string };
   links: { label: string; href: string }[];
 };
 
@@ -26,6 +28,11 @@ export const projects: Project[] = [
       "Bring-your-own-key secrets sealed with AES-256-GCM, workspace isolation and SSRF protection.",
     ],
     stack: ["Next.js", "TypeScript", "Convex", "Python", "FastAPI", "Docker"],
+    status: "Coming soon",
+    image: {
+      src: "/images/Projects/crew.png",
+      alt: "Crew: a chief agent routing work to specialist agents, beside a run waiting for approval",
+    },
     links: [],
   },
   {
@@ -85,7 +92,7 @@ export const earlierProjects: EarlierProject[] = [
     name: "Tiny Notes AI",
     short: "Speech to text notes with Google Calendar",
     description:
-      "Turns speech into text notes, tidies them up with Gemini, and adds reminders to Google Calendar. 80 users in its first week.",
+      "Turns speech into text notes, tidies them up with Gemini, and adds reminders to Google Calendar.",
     image: { src: "/images/Projects/tiny-notes-home.png", alt: "Tiny Notes home page" },
     demo: "https://tinynote-ai.vercel.app/",
     code: "https://github.com/peterkessibu/tinynote",
