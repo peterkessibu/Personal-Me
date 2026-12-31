@@ -20,8 +20,8 @@ export const roles: Role[] = [
       "An AI career-progression tool: users log daily work, surface performance patterns and get personalised next-step guidance.",
     logo: "/images/Experience/mande.png",
     highlights: [
-      "Launched Mande AI and Mande Empulse in a 4-person team, drawing 1,000+ users on first release and keeping 100+ active.",
-      "Built the Mande AI career assistant: a LangChain agent on Django that plans each turn and calls tools to fetch the user's journal entries, goals and skills before answering.",
+      "Launched Mande Empulse in a 4-person team, drawing 1,000+ users on first release and keeping 100+ active.",
+      "Built the Mande career assistant: a LangChain agent on Django that plans each turn and calls tools to fetch the user's journal entries, goals and skills before answering.",
       "Shipped Mande Empulse, a productivity tracker for National Service personnel, in 4 days.",
     ],
     more: [

@@ -30,7 +30,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Convex", "Python", "FastAPI", "Docker"],
     status: "Coming soon",
     image: {
-      src: "/images/Projects/crew.png",
+      src: "",
       alt: "Crew: a chief agent routing work to specialist agents, beside a run waiting for approval",
     },
     links: [],

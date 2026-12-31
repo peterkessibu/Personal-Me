@@ -26,12 +26,6 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="container nav__bar">
-        <a href="#hero" className="nav__name">
-          Peter Essibu
-        </a>
-        <nav className="nav__links" aria-label="Sections">
-          {links}
-        </nav>
         <div className="nav__end">
           <ThemeToggle />
           <a className="btn btn--primary btn--small nav__mail" href={`mailto:${email}`}>
