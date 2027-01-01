@@ -1,6 +1,5 @@
 import FooterName from "@/components/FooterName";
 import SocialLinks from "@/components/SocialLinks"
-import { email } from "@/lib/site";
 
 export default function Footer() {
   return (
